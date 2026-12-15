@@ -1,19 +1,14 @@
 # Photo Attribution — Forge Athletics
 
-All imagery on this demo site is **CC0 1.0 / public domain** sample photography,
-used to demonstrate layout and art direction. Brands and content are fictional.
-
-## Sources
-
-- **shopclass-sample-data** (mindstellar) — CC0 1.0 / Public Domain Mark 1.0 product photography
-  (https://github.com/mindstellar/shopclass-sample-data)
-
-- **cc0-photos** (ivanfonin) — CC0 1.0 landscape/scenic photography
-  (https://github.com/ivanfonin/cc0-photos)
+All photography on this demo site was supplied by the project owner and is used
+to demonstrate layout and art direction. Brands, content and pricing are fictional.
 
 ## Used images
 
-- **hero.webp** — Athletic photograph. Ivan Fonin (github.com/ivanfonin/cc0-photos, CC0 1.0).
-- **dumbbells.webp** — Hexagonal dumbbells, sample photograph. Mindstellar (generated, CC0 1.0).
-- **yogamat.webp** — Stacked yoga mats, sample photograph. Sha89sha (Wikimedia Commons, CC0 1.0).
-- **workbench.webp** — A wooden workbench, sample photograph. Mindstellar (generated, CC0 1.0).
+- **hero.webp** (hero) — supplied project photo `photo-c`, optimized to responsive WebP.
+- **dumbbells.webp** (content photo) — supplied project photo `photo-d`, optimized to responsive WebP.
+
+## Processing
+
+Each supplied image is converted to WebP at multiple widths and served with
+responsive `srcset`/`sizes`, lazy loading, and descriptive alt text.

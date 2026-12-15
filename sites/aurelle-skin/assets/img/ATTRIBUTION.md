@@ -1,20 +1,17 @@
 # Photo Attribution — Aurelle Skin
 
-All imagery on this demo site is **CC0 1.0 / public domain** sample photography,
-used to demonstrate layout and art direction. Brands and content are fictional.
-
-## Sources
-
-- **shopclass-sample-data** (mindstellar) — CC0 1.0 / Public Domain Mark 1.0 product photography
-  (https://github.com/mindstellar/shopclass-sample-data)
-
-- **cc0-photos** (ivanfonin) — CC0 1.0 landscape/scenic photography
-  (https://github.com/ivanfonin/cc0-photos)
+All photography on this demo site was supplied by the project owner and is used
+to demonstrate layout and art direction. Brands, content and pricing are fictional.
 
 ## Used images
 
-- **hero.webp** — Skincare photograph. Ivan Fonin (github.com/ivanfonin/cc0-photos, CC0 1.0).
-- **product-01.webp** — A bar of soap, sample photograph. mindstellar/shopclass-sample-data (CC0 1.0).
-- **product-02.webp** — A serum bottle, sample photograph. mindstellar/shopclass-sample-data (CC0 1.0).
-- **product-03.webp** — A scented candle, sample photograph. mindstellar/shopclass-sample-data (CC0 1.0).
-- **product-04.webp** — A folded linen garment, sample photograph. mindstellar/shopclass-sample-data (CC0 1.0).
+- **hero.webp** (hero) — supplied project photo `photo-b`, optimized to responsive WebP.
+- **product-01.webp** (content photo) — supplied project photo `photo-c`, optimized to responsive WebP.
+- **product-02.webp** (content photo) — supplied project photo `photo-d`, optimized to responsive WebP.
+- **product-03.webp** (content photo) — supplied project photo `photo-e`, optimized to responsive WebP.
+- **product-04.webp** (content photo) — supplied project photo `photo-f`, optimized to responsive WebP.
+
+## Processing
+
+Each supplied image is converted to WebP at multiple widths and served with
+responsive `srcset`/`sizes`, lazy loading, and descriptive alt text.

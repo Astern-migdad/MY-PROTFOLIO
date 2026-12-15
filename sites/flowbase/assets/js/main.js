@@ -29,18 +29,79 @@
   var y = document.getElementById('year');
   if(y) y.textContent = new Date().getFullYear();
 
-  // Sparse reveal-on-scroll (only marked elements)
+  // Enhanced reveal-on-scroll using Motion (spring physics), graceful fallback
   var reveals = document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window && reveals.length){
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function revealAll(){ reveals.forEach(function(el){ el.classList.add('in'); }); }
+
+  if(!reveals.length){ /* nothing to reveal */ }
+  else if(reduceMotion){ revealAll(); }
+  else if(window.Motion && typeof window.Motion.inView === 'function'){
+    // Motion-powered reveal: animate opacity + translateY with a spring
+    reveals.forEach(function(el){
+      // start hidden via inline style so Motion controls it (disable CSS transition to avoid conflict)
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(26px)';
+      el.style.transition = 'none';
+      el.style.willChange = 'opacity, transform';
+      var done = false;
+      window.Motion.inView(el, function(){
+        if(done) return; done = true;
+        window.Motion.animate(el, { opacity: 1, y: 0 }, {
+          type: 'spring', stiffness: 120, damping: 20, mass: 0.8,
+          onComplete: function(){
+            el.style.willChange = 'auto';
+            el.classList.add('in');
+          }
+        });
+      }, { amount: 0.15, margin: '0px 0px -8% 0px' });
+    });
+  }
+  else if('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
         if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
       });
     }, {threshold:0.16});
     reveals.forEach(function(el){ io.observe(el); });
-  } else {
-    reveals.forEach(function(el){ el.classList.add('in'); });
   }
+  else { revealAll(); }
+
+  // Hero entrance (Motion): fade + rise the hero copy/art on load, only when motion is allowed
+  (function(){
+    var hero = document.querySelector('.hero');
+    if(!hero || reduceMotion) return;
+    if(!(window.Motion && typeof window.Motion.animate === 'function')) return;
+    var parts = hero.querySelectorAll('.hero-copy, .hero-art, .hero-photo-wrap, .hero-meta, .kicker');
+    parts.forEach(function(el){
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'none';
+    });
+    window.Motion.animate(parts, { opacity: 1, y: 0 }, {
+      type: 'spring', stiffness: 110, damping: 18, mass: 0.7,
+      delay: window.Motion.stagger ? window.Motion.stagger(70) : 0,
+      onComplete: function(){ parts.forEach(function(el){ el.style.willChange='auto'; }); }
+    });
+  })();
+
+  // Staggered reveal for grid items within revealed sections (subtle, adds real polish)
+  (function(){
+    if(reduceMotion || !(window.Motion && typeof window.Motion.inView === 'function')) return;
+    document.querySelectorAll('.reveal').forEach(function(section){
+      var items = section.querySelectorAll('.frame, .proj, .case, .room, .prod, .member, .person, .coach, .prop, .work-grid > *, .case-grid > *, .room-grid > *, .prod-grid > *');
+      if(items.length < 2) return;
+      items.forEach(function(el){ el.style.opacity='0'; el.style.transform='translateY(18px)'; el.style.transition='none'; });
+      var done=false;
+      window.Motion.inView(section, function(){
+        if(done) return; done=true;
+        window.Motion.animate(items, { opacity:1, y:0 }, {
+          type:'spring', stiffness:110, damping:16, mass:0.7,
+          delay: window.Motion.stagger ? window.Motion.stagger(60) : 0
+        });
+      }, { amount:0.12 });
+    });
+  })();
 
   // Menu tabs
   var tabs = document.querySelectorAll('.tab');

@@ -33,6 +33,12 @@ verified CC0 repositories: `mindstellar/shopclass-sample-data` (CC0 1.0) and
 art-directed photos; icon-based SVGs (treatment icons, feature diagrams) are retained where
 they communicate better than photos.
 
+**Animations** now use the **Motion** library (`motiondivision/motion`), vendored locally as
+`assets/js/motion.js` (UMD build — no CDN, no build step). Reveal-on-scroll uses spring physics
+via `Motion.inView`/`Motion.animate`, plus a staggered hero entrance and grid reveals. Every
+animation respects `prefers-reduced-motion` and falls back to CSS/IntersectionObserver if JS
+or Motion is unavailable — content is never hidden if the library fails to load.
+
 **Responsiveness** has been substantially upgraded: a shared fluid type scale, granular
 breakpoints (1024 / 980 / 880 / 768 / 720 / 560 / 520 px), grid reflow from multi-column to
 single-column, 44px touch targets, full-width buttons/CTAs on mobile, stacked forms, and
