@@ -1,0 +1,51 @@
+[
+  {
+    "role": "hero-bg",
+    "base": "hero",
+    "alt": "Hero photograph",
+    "src": "assets/img/photos/hero-900.webp",
+    "srcset": "/home/user/MY-PROTFOLIO/sites/maison-elan/assets/img/photos/hero-1600.webp 1600w, /home/user/MY-PROTFOLIO/sites/maison-elan/assets/img/photos/hero-900.webp 900w"
+  },
+  {
+    "role": "photo",
+    "base": "cafe-barista",
+    "alt": "A barista pouring latte art, sample photograph",
+    "src": "assets/img/photos/cafe-barista-640.webp",
+    "srcset": "/home/user/MY-PROTFOLIO/sites/maison-elan/assets/img/photos/cafe-barista-1200.webp 1200w, /home/user/MY-PROTFOLIO/sites/maison-elan/assets/img/photos/cafe-barista-640.webp 640w"
+  },
+  {
+    "role": "photo",
+    "base": "dining-table",
+    "alt": "A set dining table with tableware, sample photograph",
+    "src": "assets/img/photos/dining-table-640.webp",
+    "srcset": "/home/user/MY-PROTFOLIO/sites/maison-elan/assets/img/photos/dining-table-1200.webp 1200w, /home/user/MY-PROTFOLIO/sites/maison-elan/assets/img/photos/dining-table-640.webp 640w"
+  },
+  {
+    "role": "photo",
+    "base": "chocolate-box",
+    "alt": "A box of chocolates, sample photograph",
+    "src": "assets/img/photos/chocolate-box-640.webp",
+    "srcset": "/home/user/MY-PROTFOLIO/sites/maison-elan/assets/img/photos/chocolate-box-800.webp 800w, /home/user/MY-PROTFOLIO/sites/maison-elan/assets/img/photos/chocolate-box-640.webp 640w"
+  },
+  {
+    "role": "photo",
+    "base": "coffee-beans",
+    "alt": "Roasted coffee beans, sample photograph",
+    "src": "assets/img/photos/coffee-beans-640.webp",
+    "srcset": "/home/user/MY-PROTFOLIO/sites/maison-elan/assets/img/photos/coffee-beans-800.webp 800w, /home/user/MY-PROTFOLIO/sites/maison-elan/assets/img/photos/coffee-beans-640.webp 640w"
+  },
+  {
+    "role": "photo",
+    "base": "coffee-machine",
+    "alt": "A coffee machine, sample photograph",
+    "src": "assets/img/photos/coffee-machine-640.webp",
+    "srcset": "/home/user/MY-PROTFOLIO/sites/maison-elan/assets/img/photos/coffee-machine-800.webp 800w, /home/user/MY-PROTFOLIO/sites/maison-elan/assets/img/photos/coffee-machine-640.webp 640w"
+  },
+  {
+    "role": "photo",
+    "base": "market",
+    "alt": "A market stall of fresh produce, sample photograph",
+    "src": "assets/img/photos/market-640.webp",
+    "srcset": "/home/user/MY-PROTFOLIO/sites/maison-elan/assets/img/photos/market-1200.webp 1200w, /home/user/MY-PROTFOLIO/sites/maison-elan/assets/img/photos/market-640.webp 640w"
+  }
+]

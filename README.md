@@ -24,6 +24,20 @@ Deploy from a branch → `main` / `/ (root)` → Save.** Then each site is serve
 above. See [DEPLOY.md](DEPLOY.md) for the exact steps and for splitting into 10 separate
 repositories via `split-repos.sh`.
 
+## v2 upgrade — real photography + enhanced responsiveness
+Every site now ships with **real, CC0 / public-domain sample photography** (processed to
+responsive WebP with `srcset`/`sizes`, lazy-loaded, with descriptive alt text). Sources are
+verified CC0 repositories: `mindstellar/shopclass-sample-data` (CC0 1.0) and
+`ivanfonin/cc0-photos` (CC0 1.0). Full attribution lives in each site's
+`assets/img/ATTRIBUTION.md`. Hero sections, project/product/room grids and detail pages use
+art-directed photos; icon-based SVGs (treatment icons, feature diagrams) are retained where
+they communicate better than photos.
+
+**Responsiveness** has been substantially upgraded: a shared fluid type scale, granular
+breakpoints (1024 / 980 / 880 / 768 / 720 / 560 / 520 px), grid reflow from multi-column to
+single-column, 44px touch targets, full-width buttons/CTAs on mobile, stacked forms, and
+overflow guards. No horizontal scrolling at 375 / 768 / 1024 / 1440 px.
+
 ## Per-site design notes
 - **Maison Élan** — dark editorial, brass accents, still-life SVG, filterable sample menu, reservations demo.
 - **FORM Atelier** — minimal monochrome, Space Grotesk, building-study SVGs, process steps, enquiry.

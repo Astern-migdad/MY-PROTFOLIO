@@ -146,3 +146,161 @@ body{font-weight:400}
   .team-grid{grid-template-columns:1fr}
 }
 @media(max-width:520px){.strip-inner{gap:1rem 1.4rem}}
+
+/* ===== PHOTO SYSTEM + ENHANCED RESPONSIVENESS ===== */
+/* Fluid, responsive image system with art direction, lazy loading, aspect control.
+   Photos are CC0 / public-domain sample imagery; see each site's assets/img/ATTRIBUTION.md. */
+
+/* --- fluid type & spacing helpers --- */
+:root{
+  --fs-xs:.72rem; --fs-sm:.82rem; --fs-base:1rem; --fs-md:1.0625rem;
+  --fs-lg:1.25rem; --fs-xl:clamp(1.5rem,3.4vw,2.1rem);
+  --fs-2xl:clamp(2rem,5vw,3.25rem); --fs-3xl:clamp(2.5rem,6.5vw,4.5rem);
+  --sp-1:.5rem; --sp-2:1rem; --sp-3:1.5rem; --sp-4:2rem; --sp-5:3rem; --sp-6:4.5rem;
+  --touch:44px;
+}
+
+/* --- responsive photo figures --- */
+.photo{position:relative;display:block;overflow:hidden;border-radius:var(--r,4px);background:var(--surface-2,#222)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease,cubic-bezier(.22,.61,.36,1))}
+.photo:hover img{transform:scale(1.035)}
+.photo--portrait img{aspect-ratio:3/4}
+.photo--square img{aspect-ratio:1/1}
+.photo--wide img{aspect-ratio:16/10}
+.photo--tall img{aspect-ratio:4/5}
+.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:clamp(.7rem,2vw,1.1rem);
+  font-size:var(--fs-xs);letter-spacing:.06em;color:#fff;
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,.78))}
+.photo--hero{border-radius:0}
+
+/* hero photo (full-bleed, art-directed) */
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero-photo-wrap{position:relative;overflow:hidden;border-radius:var(--r,4px)}
+.hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,
+  var(--hero-scrim-top,rgba(0,0,0,.35)) 0%,var(--hero-scrim-mid,rgba(0,0,0,.15)) 45%,var(--hero-scrim-bot,rgba(0,0,0,.72)) 100%)}
+
+/* --- enhanced responsive base --- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{overflow-x:clip;overflow-wrap:break-word}
+img,svg,video{max-width:100%;height:auto;display:block}
+/* prevent grid children from overflowing */
+.grid > *,.work-grid > *,.case-grid > *,.room-grid > *,.team-grid > *,.product-grid > *,.practice-grid > *,.program-grid > *,.sched-grid > *{min-width:0}
+
+/* touch-target baseline for interactive elements */
+a.btn,button.btn,.nav-cta,.tab,.nav-toggle{min-height:var(--touch)}
+a.btn,button.btn{padding-block:1rem}
+
+/* focus ring consistency */
+:focus-visible{outline:2px solid var(--accent,#888);outline-offset:3px;border-radius:2px}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .photo:hover img{transform:none}
+}
+
+/* --- granular responsive breakpoints (mobile-first enhancements) --- */
+@media(max-width:1024px){
+  :root{--maxw:1080px}
+}
+@media(max-width:880px){
+  :root{--maxw:920px}
+}
+@media(max-width:768px){
+  .container{width:min(100% - 2rem,var(--maxw))}
+}
+@media(max-width:520px){
+  :root{--maxw:100%}
+  .container{width:min(100% - 1.6rem,var(--maxw))}
+}
+
+/* hero art as photo */
+.hero-art-img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r,4px);display:block;
+  filter:saturate(.92) contrast(1.02)}
+@media(max-width:880px){.hero-art-img{aspect-ratio:4/3}}
+
+/* --- photo containers (integrated sample photography) --- */
+.prog-photo{margin-top:2.4rem;border-radius:var(--r,4px);overflow:hidden}
+.prog-photo img{width:100%;height:auto;display:block;border-radius:var(--r,4px)}
+.prod-photo-row{margin-bottom:2.4rem}
+.prod-photo-row img{width:100%;height:auto;display:block;border-radius:var(--r,4px)}
+.hero-photo-wrap img{width:100%;height:auto;display:block;border-radius:var(--r,4px)}
+/* ensure replaced art images keep cover behavior */
+.frame .art,.proj .stud,.p-img,.c-art,.p-art,.r-art,.g-art,.m-face,.p-face{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:880px){
+  .hero-photo-wrap{margin-top:1.4rem}
+}
+
+/* ============ ENHANCED RESPONSIVENESS (ASTERN STUDIO v2) ============ */
+/* Fluid type scale, granular breakpoints, grid reflow, touch targets,
+   overflow guard, nav refinement. Mobile-first progressive enhancement. */
+
+/* --- fluid container & type --- */
+.container{width:min(100% - clamp(1.2rem,4vw,2.4rem),var(--maxw,1180px));margin-inline:auto}
+h1,h2,h3,h4{line-height:1.12;letter-spacing:-.01em;overflow-wrap:break-word}
+p{max-width:70ch}
+
+/* --- tables/lists never overflow --- */
+.hours,.spec,.info-list,.amen,.faq-list,.prog,.treat-grid,.case,.svc,.plan{min-width:0}
+
+/* --- grid reflow: collapse multi-col grids to fewer cols at tablet, 1 at mobile --- */
+@media(max-width:980px){
+  .work-grid,.case-grid,.room-grid,.team-grid,.people-grid,.coach-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:720px){
+  .work-grid,.case-grid,.room-grid,.team-grid,.people-grid,.coach-grid,
+  .prop-grid,.prod-grid,.svc-grid,.treat-grid,.feat,.feat-rev{grid-template-columns:1fr}
+  .feat{grid-template-columns:1fr !important}
+  .feat-rev{grid-template-columns:1fr !important}
+}
+@media(max-width:560px){
+  .room-grid .frame-tall{grid-row:auto}
+}
+
+/* --- hero refinement --- */
+@media(max-width:768px){
+  .hero-title{font-size:clamp(2.4rem,9vw,3.6rem)}
+  .hero-grid{gap:1.8rem}
+  .hero-art{max-width:none}
+}
+
+/* --- nav: ensure touch targets & spacing --- */
+@media(max-width:880px){
+  .primary-nav a{padding:.9rem 0;min-height:var(--touch,44px);display:flex;align-items:center}
+  .nav-toggle{padding:10px;min-width:var(--touch,44px);min-height:var(--touch,44px);align-items:center;justify-content:center}
+}
+
+/* --- buttons & forms: larger touch targets, full-width on mobile --- */
+@media(max-width:520px){
+  .btn{width:100%;padding-block:1.05rem}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn{width:100%}
+  .buy-row{flex-direction:column;align-items:stretch;gap:.8rem}
+  .buy-row .btn{width:100%}
+  .field-row{grid-template-columns:1fr}
+}
+
+/* --- sections: tighter vertical rhythm on small screens --- */
+@media(max-width:768px){
+  section{padding-block:clamp(2.6rem,7vw,4.5rem)}
+}
+
+/* --- footer: stack on mobile --- */
+@media(max-width:600px){
+  .footer-grid{grid-template-columns:1fr;gap:1.6rem}
+  .footer-nav{gap:.8rem 1.2rem}
+}
+
+/* --- large display headings stay in bounds --- */
+.display{max-width:100%}
+.hero-title{max-width:100%}
+
+/* --- image / photo: never overflow, keep aspect --- */
+img{max-width:100%;height:auto;inline-size:100%}
+.photo,figure{max-width:100%}
+
+/* --- prevent any horizontal scroll from wide media --- */
+html,body{max-width:100%}
+body{overflow-x:clip}

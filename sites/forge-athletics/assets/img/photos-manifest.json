@@ -1,0 +1,30 @@
+[
+  {
+    "role": "hero-bg",
+    "base": "hero",
+    "alt": "Athletic photograph",
+    "src": "assets/img/photos/hero-900.webp",
+    "srcset": "/home/user/MY-PROTFOLIO/sites/forge-athletics/assets/img/photos/hero-1600.webp 1600w, /home/user/MY-PROTFOLIO/sites/forge-athletics/assets/img/photos/hero-900.webp 900w"
+  },
+  {
+    "role": "photo",
+    "base": "dumbbells",
+    "alt": "Hexagonal dumbbells, sample photograph",
+    "src": "assets/img/photos/dumbbells-640.webp",
+    "srcset": "/home/user/MY-PROTFOLIO/sites/forge-athletics/assets/img/photos/dumbbells-1200.webp 1200w, /home/user/MY-PROTFOLIO/sites/forge-athletics/assets/img/photos/dumbbells-640.webp 640w"
+  },
+  {
+    "role": "photo",
+    "base": "yogamat",
+    "alt": "Stacked yoga mats, sample photograph",
+    "src": "assets/img/photos/yogamat-640.webp",
+    "srcset": "/home/user/MY-PROTFOLIO/sites/forge-athletics/assets/img/photos/yogamat-1200.webp 1200w, /home/user/MY-PROTFOLIO/sites/forge-athletics/assets/img/photos/yogamat-640.webp 640w"
+  },
+  {
+    "role": "photo",
+    "base": "workbench",
+    "alt": "A wooden workbench, sample photograph",
+    "src": "assets/img/photos/workbench-640.webp",
+    "srcset": "/home/user/MY-PROTFOLIO/sites/forge-athletics/assets/img/photos/workbench-800.webp 800w, /home/user/MY-PROTFOLIO/sites/forge-athletics/assets/img/photos/workbench-640.webp 640w"
+  }
+]

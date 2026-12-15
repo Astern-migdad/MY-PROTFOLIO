@@ -1,0 +1,30 @@
+[
+  {
+    "role": "hero-bg",
+    "base": "hero",
+    "alt": "Professional photograph",
+    "src": "assets/img/photos/hero-900.webp",
+    "srcset": "/home/user/MY-PROTFOLIO/sites/meridian-legal/assets/img/photos/hero-1600.webp 1600w, /home/user/MY-PROTFOLIO/sites/meridian-legal/assets/img/photos/hero-900.webp 900w"
+  },
+  {
+    "role": "photo",
+    "base": "office-01",
+    "alt": "A notebook on a desk, sample photograph",
+    "src": "assets/img/photos/office-01-640.webp",
+    "srcset": "/home/user/MY-PROTFOLIO/sites/meridian-legal/assets/img/photos/office-01-1200.webp 1200w, /home/user/MY-PROTFOLIO/sites/meridian-legal/assets/img/photos/office-01-640.webp 640w"
+  },
+  {
+    "role": "photo",
+    "base": "office-02",
+    "alt": "An e-reader, sample photograph",
+    "src": "assets/img/photos/office-02-640.webp",
+    "srcset": "/home/user/MY-PROTFOLIO/sites/meridian-legal/assets/img/photos/office-02-1200.webp 1200w, /home/user/MY-PROTFOLIO/sites/meridian-legal/assets/img/photos/office-02-640.webp 640w"
+  },
+  {
+    "role": "photo",
+    "base": "office-03",
+    "alt": "A wooden table, sample photograph",
+    "src": "assets/img/photos/office-03-640.webp",
+    "srcset": "/home/user/MY-PROTFOLIO/sites/meridian-legal/assets/img/photos/office-03-800.webp 800w, /home/user/MY-PROTFOLIO/sites/meridian-legal/assets/img/photos/office-03-640.webp 640w"
+  }
+]
