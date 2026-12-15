@@ -232,7 +232,7 @@ a.btn,button.btn{padding-block:1rem}
 .prod-photo-row img{width:100%;height:auto;display:block;border-radius:var(--r,4px)}
 .hero-photo-wrap img{width:100%;height:auto;display:block;border-radius:var(--r,4px)}
 /* ensure replaced art images keep cover behavior */
-.frame .art,.proj .stud,.p-img,.c-art,.p-art,.r-art,.g-art,.m-face,.p-face{width:100%;height:100%;object-fit:cover;display:block}
+.frame .art,.proj .stud,.p-img,.c-art,.p-art,.r-art,.g-art,.m-face,.p-face{width:100%;object-fit:cover;display:block}
 @media(max-width:880px){
   .hero-photo-wrap{margin-top:1.4rem}
 }
