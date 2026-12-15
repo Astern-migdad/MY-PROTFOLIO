@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://astern-migdad.github.io/MY-PROTFOLIO/sites/nova-dental/sitemap.xml

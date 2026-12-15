@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f6f1ec"/>
+  <rect x="80" y="80" width="1040" height="470" fill="none" stroke="#9b5b6b" stroke-width="1.5" opacity="0.5"/>
+  <text x="110" y="300" font-family="Playfair Display, serif" font-weight="600" font-size="92" fill="#2b1f24">AURELLE Skin</text>
+  <text x="112" y="360" font-family="Jost, sans-serif" font-size="30" letter-spacing="6" fill="#9b5b6b">CONSIDERED SKINCARE, FEWER FORMULAS</text>
+  <rect x="112" y="400" width="120" height="6" fill="#c98a96"/>
+</svg>

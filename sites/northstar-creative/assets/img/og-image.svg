@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0a0a0a"/>
+  <rect x="80" y="80" width="1040" height="470" fill="none" stroke="#ff5436" stroke-width="1.5" opacity="0.5"/>
+  <text x="110" y="300" font-family="Syne, serif" font-weight="600" font-size="92" fill="#f5f5f0">NORTHSTAR Creative</text>
+  <text x="112" y="360" font-family="Inter, sans-serif" font-size="30" letter-spacing="6" fill="#ff5436">AN INDEPENDENT CREATIVE STUDIO</text>
+  <rect x="112" y="400" width="120" height="6" fill="#ffd23f"/>
+</svg>

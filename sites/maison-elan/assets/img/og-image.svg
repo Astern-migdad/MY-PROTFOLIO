@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0e0c0a"/>
+  <radialGradient id="g" cx="80%" cy="20%" r="70%"><stop offset="0%" stop-color="#b8893f" stop-opacity=".35"/><stop offset="60%" stop-color="#0e0c0a" stop-opacity="0"/></radialGradient>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <circle cx="980" cy="200" r="120" fill="none" stroke="#c9a35e" stroke-width="2"/>
+  <circle cx="980" cy="200" r="86" fill="none" stroke="#c9a35e" stroke-width="1" opacity=".7"/>
+  <text x="90" y="300" font-family="Georgia, serif" font-size="120" fill="#f4ede1">Maison Élan</text>
+  <text x="92" y="370" font-family="Helvetica, Arial, sans-serif" font-size="34" letter-spacing="6" fill="#c9a35e">MODERN FRENCH DINING · LYON</text>
+  <text x="92" y="430" font-family="Georgia, serif" font-style="italic" font-size="40" fill="#b8ad9c">A table set for the season.</text>
+</svg>

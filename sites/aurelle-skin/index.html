@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AURELLE Skin — Considered Skincare</title>
+<meta name="description" content="AURELLE Skin is a fictional premium skincare storefront demonstration: products, a detail page and a demo shopping cart. Original SVG artwork, no stock photography." />
+<meta name="theme-color" content="#f6f1ec" />
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="canonical" href="https://astern-migdad.github.io/MY-PROTFOLIO/sites/aurelle-skin/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="AURELLE Skin — Considered skincare" />
+<meta property="og:description" content="A fictional skincare storefront: products, detail page and demo cart." />
+<meta property="og:url" content="https://astern-migdad.github.io/MY-PROTFOLIO/sites/aurelle-skin/" />
+<meta property="og:image" content="https://astern-migdad.github.io/MY-PROTFOLIO/sites/aurelle-skin/assets/img/og-image.svg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">A</span><span class="brand-name">AURELLE</span></a>
+    <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+      <a href="#shop">Shop</a><a href="#ritual">Ritual</a><a href="#story">Story</a>
+      <button class="bag-btn" id="bagBtn" aria-expanded="false" aria-controls="cartDrawer">Bag (<span id="bagCount">0</span>)</button>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping bag">
+  <div class="cart-head"><h2>Your bag</h2><button class="cart-close" id="cartClose" aria-label="Close bag">×</button></div>
+  <ul class="cart-items" id="cartItems"></ul>
+  <p class="cart-empty" id="cartEmpty">Your bag is empty.</p>
+  <div class="cart-foot">
+    <p class="cart-total">Total <span id="cartTotal">€0</span></p>
+    <button class="btn btn-solid" id="checkoutBtn" type="button" disabled>Checkout</button>
+    <p class="demo-flag" style="border:0;padding-top:.6rem">Demo only — no payment is taken.</p>
+  </div>
+</aside>
+<div class="cart-scrim" id="cartScrim" hidden></div>
+
+<main id="main">
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">Fewer formulas, better skin</p>
+        <h1 class="hero-title">Skincare, <em>pared back</em>.</h1>
+        <p class="hero-lede">AURELLE is a fictional skincare house with six products and no noise — clean formulations, refillable vessels, and a routine you can actually keep up.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#shop">Shop the edit</a>
+          <a class="btn btn-ghost" href="#ritual">The ritual</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 280 340" class="bottle" xmlns="http://www.w3.org/2000/svg">
+          <rect x="110" y="20" width="60" height="26" rx="4" fill="#9b5b6b"/>
+          <rect x="118" y="46" width="44" height="14" fill="#c98a96"/>
+          <rect x="86" y="60" width="108" height="240" rx="14" fill="#fffaf6" stroke="#9b5b6b" stroke-width="2"/>
+          <rect x="86" y="150" width="108" height="90" fill="#e9d3d8" opacity=".5"/>
+          <text x="140" y="200" text-anchor="middle" font-family="Playfair Display, serif" font-size="20" fill="#9b5b6b">AURELLE</text>
+          <text x="140" y="224" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" letter-spacing="2" fill="#9b5b6b">SERUM N°1</text>
+          <circle cx="140" cy="270" r="6" fill="#9b5b6b"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop" id="shop">
+    <div class="container">
+      <header class="sec-head"><p class="section-label">The edit</p><h2 class="display">Six products. That's it.</h2></header>
+      <div class="prod-grid" id="prodGrid">
+        <article class="prod" data-name="Renewal Serum" data-price="48">
+          <a href="product.html"><svg viewBox="0 0 300 240" class="p-art" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="240" fill="#fffaf6"/><rect x="120" y="40" width="60" height="20" rx="3" fill="#9b5b6b"/><rect x="100" y="60" width="100" height="150" rx="10" fill="#fff" stroke="#9b5b6b" stroke-width="2"/><rect x="100" y="120" width="100" height="50" fill="#e9d3d8"/></svg></a>
+          <div class="p-body"><a href="product.html" class="p-name">Renewal Serum</a><p class="p-desc">Vitamin C + peptides, morning and night.</p><p class="p-price">€48</p><button class="btn btn-ghost add" type="button">Add to bag</button></div>
+        </article>
+        <article class="prod" data-name="Calm Cream" data-price="39">
+          <a href="product.html"><svg viewBox="0 0 300 240" class="p-art" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="240" fill="#fffaf6"/><rect x="110" y="70" width="80" height="120" rx="10" fill="#fff" stroke="#c98a96" stroke-width="2"/><rect x="110" y="120" width="80" height="40" fill="#f0dde1"/></svg></a>
+          <div class="p-body"><a href="product.html" class="p-name">Calm Cream</a><p class="p-desc">Ceramide moisturiser for reactive skin.</p><p class="p-price">€39</p><button class="btn btn-ghost add" type="button">Add to bag</button></div>
+        </article>
+        <article class="prod" data-name="Glow Oil" data-price="52">
+          <a href="product.html"><svg viewBox="0 0 300 240" class="p-art" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="240" fill="#fffaf6"/><rect x="124" y="50" width="52" height="18" rx="3" fill="#9b5b6b"/><rect x="108" y="68" width="84" height="130" rx="8" fill="#fff" stroke="#9b5b6b" stroke-width="2"/><rect x="108" y="120" width="84" height="48" fill="#f3e0c3"/></svg></a>
+          <div class="p-body"><a href="product.html" class="p-name">Glow Oil</a><p class="p-desc">Pressed face oil, nine ingredients.</p><p class="p-price">€52</p><button class="btn btn-ghost add" type="button">Add to bag</button></div>
+        </article>
+        <article class="prod" data-name="Clarify Cleanser" data-price="28">
+          <a href="product.html"><svg viewBox="0 0 300 240" class="p-art" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="240" fill="#fffaf6"/><rect x="112" y="60" width="76" height="140" rx="10" fill="#fff" stroke="#c98a96" stroke-width="2"/><rect x="112" y="60" width="76" height="34" fill="#e9d3d8"/></svg></a>
+          <div class="p-body"><a href="product.html" class="p-name">Clarify Cleanser</a><p class="p-desc">Gentle gel-to-milk cleanser.</p><p class="p-price">€28</p><button class="btn btn-ghost add" type="button">Add to bag</button></div>
+        </article>
+        <article class="prod" data-name="Eye Repair" data-price="44">
+          <a href="product.html"><svg viewBox="0 0 300 240" class="p-art" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="240" fill="#fffaf6"/><rect x="124" y="90" width="52" height="80" rx="10" fill="#fff" stroke="#9b5b6b" stroke-width="2"/><rect x="124" y="90" width="52" height="24" fill="#e9d3d8"/></svg></a>
+          <div class="p-body"><a href="product.html" class="p-name">Eye Repair</a><p class="p-desc">Caffeine + retinol, for tired eyes.</p><p class="p-price">€44</p><button class="btn btn-ghost add" type="button">Add to bag</button></div>
+        </article>
+        <article class="prod" data-name="Mineral SPF" data-price="34">
+          <a href="product.html"><svg viewBox="0 0 300 240" class="p-art" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="240" fill="#fffaf6"/><rect x="116" y="64" width="68" height="132" rx="8" fill="#fff" stroke="#c98a96" stroke-width="2"/><circle cx="150" cy="120" r="16" fill="#f3e0c3"/></svg></a>
+          <div class="p-body"><a href="product.html" class="p-name">Mineral SPF</a><p class="p-desc">Tinted broad-spectrum, no white cast.</p><p class="p-price">€34</p><button class="btn btn-ghost add" type="button">Add to bag</button></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ritual reveal" id="ritual">
+    <div class="container rit-grid">
+      <div><p class="section-label">The ritual</p><h2 class="display">Cleanse. Treat. Protect.</h2></div>
+      <div class="rit-body">
+        <p>Three steps, morning and night. We designed the range so nothing conflicts and nothing is redundant — you shouldn't need a shelf of twelve bottles.</p>
+        <ol class="rit-steps"><li><strong>Cleanse</strong> — Clarify Gel, AM and PM.</li><li><strong>Treat</strong> — Renewal Serum, then Glow Oil at night.</li><li><strong>Protect</strong> — Mineral SPF every morning.</li></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="container story-grid">
+      <div class="story-copy">
+        <p class="section-label">Story</p>
+        <h2 class="display">Made for the bathroom shelf, not the feed.</h2>
+        <p class="story-lede">AURELLE is a fictional brand for a design portfolio. Prices, claims and products are samples — please don't buy, because there's nothing to buy.</p>
+        <a class="btn btn-solid" href="#shop">Back to the edit</a>
+      </div>
+      <div class="story-art" aria-hidden="true">
+        <svg viewBox="0 0 320 300" class="s-art" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="300" fill="#fbf3ee"/>
+          <circle cx="160" cy="130" r="78" fill="none" stroke="#9b5b6b" stroke-width="2"/>
+          <path d="M160 70 q30 40 0 80 q-30 -40 0 -80" fill="#c98a96"/>
+          <rect x="120" y="220" width="80" height="50" rx="8" fill="#fff" stroke="#9b5b6b" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand"><span class="brand-mark" aria-hidden="true">A</span><p class="brand-name">AURELLE</p><p class="footer-tag">A fictional brand for a design portfolio. Sample content throughout.</p></div>
+    <nav class="footer-nav" aria-label="Footer"><a href="#shop">Shop</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+    <p class="footer-meta">© 2026 AURELLE Skin (demo). Not a real shop.</p>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/cart.js"></script>
+</body>
+</html>

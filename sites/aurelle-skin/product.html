@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Renewal Serum — AURELLE Skin (demo)</title>
+<meta name="description" content="Sample product: Renewal Serum. A fictional skincare product for a design portfolio." />
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader"><div class="container header-inner">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">A</span><span class="brand-name">AURELLE</span></a>
+  <nav class="primary-nav" id="primaryNav" aria-label="Primary"><a href="index.html#shop">Shop</a><a href="index.html#ritual">Ritual</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><button class="bag-btn" id="bagBtn" aria-expanded="false" aria-controls="cartDrawer">Bag (<span id="bagCount">0</span>)</button></nav>
+  <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><span></span><span></span><span></span></button>
+</div></header>
+<aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping bag">
+  <div class="cart-head"><h2>Your bag</h2><button class="cart-close" id="cartClose" aria-label="Close bag">×</button></div>
+  <ul class="cart-items" id="cartItems"></ul>
+  <p class="cart-empty" id="cartEmpty">Your bag is empty.</p>
+  <div class="cart-foot"><p class="cart-total">Total <span id="cartTotal">€0</span></p><button class="btn btn-solid" id="checkoutBtn" type="button" disabled>Checkout</button><p class="demo-flag" style="border:0;padding-top:.6rem">Demo only — no payment is taken.</p></div>
+</aside>
+<div class="cart-scrim" id="cartScrim" hidden></div>
+<main id="main">
+  <nav class="container crumb" aria-label="Breadcrumb"><a href="index.html">Shop</a> <span aria-hidden="true">/</span> Renewal Serum</nav>
+  <section class="container detail-grid">
+    <div class="detail-media">
+      <svg viewBox="0 0 400 460" class="p-hero" role="img" aria-label="Renewal Serum bottle"><rect width="400" height="460" fill="#fffaf6"/><rect x="170" y="40" width="60" height="28" rx="4" fill="#9b5b6b"/><rect x="150" y="68" width="100" height="18" fill="#c98a96"/><rect x="120" y="86" width="160" height="320" rx="16" fill="#fff" stroke="#9b5b6b" stroke-width="2"/><rect x="120" y="220" width="160" height="120" fill="#e9d3d8" opacity=".6"/><text x="200" y="290" text-anchor="middle" font-family="Playfair Display, serif" font-size="26" fill="#9b5b6b">AURELLE</text><text x="200" y="320" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" letter-spacing="3" fill="#9b5b6b">SERUM N°1</text></svg>
+    </div>
+    <div class="detail-info">
+      <p class="section-label">Serum · 30ml</p>
+      <h1 class="display">Renewal Serum</h1>
+      <p class="lede">A weightless vitamin C and peptide serum for brighter, firmer skin. Morning and night, under moisturiser.</p>
+      <p class="p-price-lg">€48</p>
+      <ul class="spec">
+        <li><span>Use</span><b>AM + PM</b></li>
+        <li><span>Key actives</span><b>Vitamin C, peptides</b></li>
+        <li><span>Texture</span><b>Light fluid</b></li>
+        <li><span>Refillable</span><b>Yes</b></li>
+      </ul>
+      <div class="buy-row">
+        <button class="btn btn-solid add" type="button" data-name="Renewal Serum" data-price="48">Add to bag</button>
+        <a class="btn btn-ghost" href="index.html#shop">Back to shop</a>
+      </div>
+      <p class="demo-flag" style="border:0;padding-top:1rem">Fictional product — sample description, not for sale.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="container footer-grid">
+  <div class="footer-brand"><span class="brand-mark" aria-hidden="true">A</span><p class="brand-name">AURELLE</p><p class="footer-tag">A fictional brand for a design portfolio. Sample content throughout.</p></div>
+  <nav class="footer-nav" aria-label="Footer"><a href="index.html">Shop</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+  <p class="footer-meta">© 2026 AURELLE Skin (demo). Not a real shop.</p>
+</div></footer>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/cart.js"></script>
+</body></html>
