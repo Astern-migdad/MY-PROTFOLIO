@@ -170,3 +170,7 @@ body{font-weight:400}
   .prod-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:520px){.prod-grid{grid-template-columns:1fr}}
+
+@media(max-width:880px){
+  .primary-nav .bag-btn{padding:.8rem 0;width:100%;text-align:left;border-bottom:1px solid var(--line);color:var(--accent)}
+}
