@@ -29,79 +29,96 @@
   var y = document.getElementById('year');
   if(y) y.textContent = new Date().getFullYear();
 
-  // Enhanced reveal-on-scroll using Motion (spring physics), graceful fallback
-  var reveals = document.querySelectorAll('.reveal');
+  // ===== GSAP animation system (gsap + ScrollTrigger + SplitText) =====
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasGSAP = typeof window.gsap !== 'undefined';
+  if(hasGSAP && typeof window.ScrollTrigger !== 'undefined'){
+    window.gsap.registerPlugin(window.ScrollTrigger);
+    if(typeof window.SplitText !== 'undefined'){ window.gsap.registerPlugin(window.SplitText); }
+    window.gsap.config({ nullTargetWarn: false });
+  }
+
+  // Reveal-on-scroll via ScrollTrigger (fallback adds .in for CSS transition)
+  var reveals = document.querySelectorAll('.reveal');
   function revealAll(){ reveals.forEach(function(el){ el.classList.add('in'); }); }
 
-  if(!reveals.length){ /* nothing to reveal */ }
-  else if(reduceMotion){ revealAll(); }
-  else if(window.Motion && typeof window.Motion.inView === 'function'){
-    // Motion-powered reveal: animate opacity + translateY with a spring
-    reveals.forEach(function(el){
-      // start hidden via inline style so Motion controls it (disable CSS transition to avoid conflict)
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(26px)';
-      el.style.transition = 'none';
-      el.style.willChange = 'opacity, transform';
-      var done = false;
-      window.Motion.inView(el, function(){
-        if(done) return; done = true;
-        window.Motion.animate(el, { opacity: 1, y: 0 }, {
-          type: 'spring', stiffness: 120, damping: 20, mass: 0.8,
-          onComplete: function(){
-            el.style.willChange = 'auto';
-            el.classList.add('in');
-          }
-        });
-      }, { amount: 0.15, margin: '0px 0px -8% 0px' });
-    });
-  }
-  else if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+  if(hasGSAP && !reduceMotion){
+    // 1. Section reveal: fade + rise (fromTo so GSAP controls start+end regardless of CSS)
+    window.gsap.utils.toArray(reveals).forEach(function(el){
+      window.gsap.fromTo(el, { y: 34, autoAlpha: 0 }, {
+        y: 0, autoAlpha: 1, duration: 0.9, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 82%', once: true }
       });
+    });
+    // 2. Text reveal on headings: split words, stagger rise
+    window.gsap.utils.toArray('h1.hero-title, h2.display, h3').forEach(function(el){
+      // only if not inside a hero we handle separately, and reasonable length
+      if(el.closest('.hero') && el.classList.contains('hero-title')) return; // handled by hero block
+      try {
+        if(window.SplitText && !el.dataset.split){
+          var split = new window.SplitText(el, { type: 'lines,words', linesClass: 'split-line', wordsClass: 'split-word' });
+          el.dataset.split = '1';
+          window.gsap.from(split.words, {
+            yPercent: 110, autoAlpha: 0, duration: 0.8, ease: 'power3.out', stagger: 0.025,
+            scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+          });
+        }
+      } catch(e){ /* SplitText failed - leave heading as-is */ }
+    });
+    // 3. Staggered reveal of grid items inside revealed sections
+    window.gsap.utils.toArray('.reveal').forEach(function(section){
+      var items = section.querySelectorAll('.frame, .proj, .case, .room, .prod, .member, .person, .coach, .prop, .treat, .svc');
+      if(items.length < 2) return;
+      window.gsap.from(items, {
+        y: 40, autoAlpha: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08,
+        scrollTrigger: { trigger: section, start: 'top 80%', once: true }
+      });
+    });
+    // 4. Hero entrance: title words + copy/art rise
+    var hero = document.querySelector('.hero');
+    if(hero){
+      var heroTitle = hero.querySelector('.hero-title');
+      var heroParts = hero.querySelectorAll('.hero-copy, .hero-art, .hero-photo-wrap, .hero-meta, .kicker, .book-bar, .hero-fine');
+      var tl = window.gsap.timeline({ defaults: { ease: 'power4.out' } });
+      if(heroTitle && window.SplitText && !heroTitle.dataset.split){
+        var hsplit = new window.SplitText(heroTitle, { type: 'lines,words', linesClass: 'split-line', wordsClass: 'split-word' });
+        heroTitle.dataset.split = '1';
+        tl.from(hsplit.words, { yPercent: 115, autoAlpha: 0, duration: 0.9, stagger: 0.04 });
+      } else if(heroTitle){
+        tl.from(heroTitle, { y: 30, autoAlpha: 0, duration: 0.9 });
+      }
+      tl.from(heroParts, { y: 26, autoAlpha: 0, duration: 0.8, stagger: 0.1 }, '-=0.5');
+    }
+    // 5. Subtle parallax on hero photos and photo figures
+    window.gsap.utils.toArray('.hero-art-img, .hero-photo-wrap img, .hero-photo').forEach(function(img){
+      window.gsap.to(img, {
+        yPercent: 14, ease: 'none',
+        scrollTrigger: { trigger: img.closest('.hero, .hero-photo-wrap, .hero-art') || img, start: 'top bottom', end: 'bottom top', scrub: true }
+      });
+    });
+    // 6. Photo figure hover zoom already CSS; add scroll-linked fade for photo grids
+    window.gsap.utils.toArray('.photo, .frame, .proj, .case, .room, .prod').forEach(function(fig){
+      var img = fig.querySelector('img');
+      if(!img) return;
+      window.gsap.fromTo(img, { scale: 0.94 }, {
+        scale: 1, ease: 'none',
+        scrollTrigger: { trigger: fig, start: 'top 90%', end: 'top 30%', scrub: true }
+      });
+    });
+  } else if(reduceMotion){
+    revealAll();
+  } else if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
     }, {threshold:0.16});
     reveals.forEach(function(el){ io.observe(el); });
+  } else { revealAll(); }
+
+  // ScrollTrigger refresh after fonts/images load
+  if(hasGSAP && window.ScrollTrigger){
+    window.addEventListener('load', function(){ window.ScrollTrigger.refresh(); });
+    window.addEventListener('resize', function(){ window.ScrollTrigger.refresh(); });
   }
-  else { revealAll(); }
-
-  // Hero entrance (Motion): fade + rise the hero copy/art on load, only when motion is allowed
-  (function(){
-    var hero = document.querySelector('.hero');
-    if(!hero || reduceMotion) return;
-    if(!(window.Motion && typeof window.Motion.animate === 'function')) return;
-    var parts = hero.querySelectorAll('.hero-copy, .hero-art, .hero-photo-wrap, .hero-meta, .kicker');
-    parts.forEach(function(el){
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(20px)';
-      el.style.transition = 'none';
-    });
-    window.Motion.animate(parts, { opacity: 1, y: 0 }, {
-      type: 'spring', stiffness: 110, damping: 18, mass: 0.7,
-      delay: window.Motion.stagger ? window.Motion.stagger(70) : 0,
-      onComplete: function(){ parts.forEach(function(el){ el.style.willChange='auto'; }); }
-    });
-  })();
-
-  // Staggered reveal for grid items within revealed sections (subtle, adds real polish)
-  (function(){
-    if(reduceMotion || !(window.Motion && typeof window.Motion.inView === 'function')) return;
-    document.querySelectorAll('.reveal').forEach(function(section){
-      var items = section.querySelectorAll('.frame, .proj, .case, .room, .prod, .member, .person, .coach, .prop, .work-grid > *, .case-grid > *, .room-grid > *, .prod-grid > *');
-      if(items.length < 2) return;
-      items.forEach(function(el){ el.style.opacity='0'; el.style.transform='translateY(18px)'; el.style.transition='none'; });
-      var done=false;
-      window.Motion.inView(section, function(){
-        if(done) return; done=true;
-        window.Motion.animate(items, { opacity:1, y:0 }, {
-          type:'spring', stiffness:110, damping:16, mass:0.7,
-          delay: window.Motion.stagger ? window.Motion.stagger(60) : 0
-        });
-      }, { amount:0.12 });
-    });
-  })();
 
   // Menu tabs
   var tabs = document.querySelectorAll('.tab');

@@ -306,3 +306,8 @@ img{max-width:100%;height:auto;inline-size:100%}
 /* --- prevent any horizontal scroll from wide media --- */
 html,body{max-width:100%}
 body{overflow-x:clip}
+/* --- SplitText text-reveal support --- */
+.split-line{overflow:hidden;display:block}
+.split-word{display:inline-block;will-change:transform}
+/* avoid layout shift from split wrapping */
+h1.hero-title .split-word,h2.display .split-word,h3 .split-word{letter-spacing:inherit}
